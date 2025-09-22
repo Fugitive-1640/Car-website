@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RollsRoyales — UI Clone</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#97a0b7;--accent:#f3c969;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef8;background:linear-gradient(180deg,#071029 0%, #071226 60%);-webkit-font-smoothing:antialiased}
+    .container{max-width:1200px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#fff 0%, #f3c969 100%);display:flex;align-items:center;justify-content:center;color:#10202a;font-weight:800;font-size:18px}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a:hover{color:#fff;background:var(--glass)}
+    .cta{background:linear-gradient(90deg,#f3c969,#ffb86b);color:#06202a;padding:10px 14px;border-radius:10px;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero-left h1{font-size:40px;margin:0 0 12px;line-height:1.02}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .search{display:flex;background:var(--card);padding:10px;border-radius:12px;gap:10px;align-items:center}
+    .search input{background:transparent;color:#eaf3ff;border:0;outline:0;padding:8px;font-size:15px;width:100%}
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:10px;font-size:13px;color:var(--muted)}
+
+    /* Product card column */
+    .hero-right{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:14px}
+    .car-preview{height:220px;border-radius:10px;background:linear-gradient(90deg,#062033,#0b1a2b);display:flex;align-items:center;justify-content:center;color:#9ad1ff;font-size:18px}
+    .price{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+    .price .amount{font-weight:700;font-size:20px}
+
+    /* Grid */
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .card .thumb{height:140px;border-radius:8px;background:linear-gradient(90deg,#082333,#0c2333);display:flex;align-items:center;justify-content:center;color:#bfe8ff}
+    .card h3{margin:12px 0 6px;font-size:16px}
+    .card p{color:var(--muted);margin:0 0 12px;font-size:13px}
+    .card .buy{display:flex;justify-content:space-between;align-items:center}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(1,6,12,0.6)}
+    .modal.show{display:flex}
+    .modal-card{background:#071226;padding:20px;border-radius:12px;max-width:640px;width:95%;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Footer */
+    footer{margin-top:36px;color:var(--muted);text-align:center;padding:24px 0}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      nav{display:none}
+      .grid{grid-template-columns:1fr}
+      .hero-left h1{font-size:28px}
+      .hero-right{order:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">RR</div>
+        <div>
+          <div style="font-weight:700;color:#e6eef8">RollsRoyales</div>
+          <div style="font-size:12px;color:var(--muted)">Curated luxury previews</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#about">About</a>
+        <a class="cta" id="ctaDemo">Explore</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Discover the finest automotive experiences</h1>
+          <p>Browse a curated selection of luxury cars, detailed specs and configurable previews. This is a lightweight HTML/CSS/JS clone for UI exploration.</p>
+
+          <div class="search" role="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden style="opacity:.7"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle></svg>
+            <input id="searchInput" placeholder="Search model, year, or feature...">
+            <button class="cta" id="searchBtn" style="padding:8px 10px">Search</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat">523 Listings</div>
+            <div class="stat">12 New This Week</div>
+            <div class="stat">Premium Support</div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="car-preview" id="carPreview">RollsRoyales — Model Preview</div>
+          <div class="price">
+            <div class="amount">From ₹ 12,50,00,000</div>
+            <div><button class="cta" id="viewConfig">View Config</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog">
+        <div class="section-title">
+          <h2 style="margin:0">Featured models</h2>
+          <div style="color:var(--muted);font-size:14px">Hand-picked for you</div>
+        </div>
+
+        <div class="grid" id="productGrid">
+          <!-- cards will be injected by JS -->
+        </div>
+      </section>
+
+      <section id="about" style="margin-top:28px">
+        <div class="section-title">
+          <h2 style="margin:0">About this clone</h2>
+          <div style="color:var(--muted);font-size:14px">Static demo — easy to extend</div>
+        </div>
+        <div class="card" style="display:block">This project is a visual clone focused on layout and interactions. It uses vanilla HTML/CSS/JS and no external libraries. You can replace placeholder images and wire up real data or APIs as needed.</div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> RollsRoyales — Demo clone. Built with ❤️
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <h3 id="modalTitle">Config Preview</h3>
+      <p id="modalBody" style="color:var(--muted)">Loading details…</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button id="closeModal" style="padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)">Close</button>
+        <button id="modalAction" class="cta">Request Quote</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Basic data used to populate the grid (replace or extend as needed)
+    const PRODUCTS = [
+      {id:1,name:'RR Phantom S',desc:'Ultra-luxury saloon with serene ride',price:'₹ 7,50,00,000'},
+      {id:2,name:'RR Spectre',desc:'All-electric whisper-quiet grand tourer',price:'₹ 9,20,00,000'},
+      {id:3,name:'RR Ghost Elegance',desc:'Refinement and composure in every mile',price:'₹ 6,10,00,000'},
+      {id:4,name:'RR Dawn Convertible',desc:'Open-top elegance for sunny drives',price:'₹ 5,40,00,000'},
+      {id:5,name:'RR Cullinan Luxe',desc:'Luxury SUV with remarkable presence',price:'₹ 4,90,00,000'},
+      {id:6,name:'RR Black Badge',desc:'Performance-focused bespoke variant',price:'₹ 11,00,00,000'}
+    ];
+
+    const grid = document.getElementById('productGrid');
+    function renderProducts(list){
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb">${p.name.split(' ')[0]} Preview</div>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="buy">
+            <div style="font-weight:700">${p.price}</div>
+            <div>
+              <button onclick="openModal(${p.id})" style="padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);margin-right:8px">Details</button>
+              <button onclick="quickPreview(${p.id})" class="cta">Preview</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    renderProducts(PRODUCTS);
+
+    // Simple search
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if(!q){ renderProducts(PRODUCTS); return }
+      const filtered = PRODUCTS.filter(p=> (p.name + ' ' + p.desc + ' ' + p.price).toLowerCase().includes(q));
+      renderProducts(filtered);
+    });
+
+    // Modal logic
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    function openModal(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      modalTitle.textContent = p.name + ' — Details';
+      modalBody.textContent = p.desc + ' — Price: ' + p.price + '. This demo shows static specs. Replace with real content.';
+      modal.classList.add('show');
+    }
+    document.getElementById('closeModal').addEventListener('click', ()=> modal.classList.remove('show'));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('show') });
+
+    // Quick preview changes right-side hero panel
+    function quickPreview(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      const preview = document.getElementById('carPreview');
+      preview.innerHTML = `<div style="text-align:center"><strong style="font-size:16px">${p.name}</strong><div style="color:var(--muted);font-size:13px;margin-top:8px">${p.desc}</div></div>`;
+      document.querySelector('.price .amount').textContent = p.price;
+      // tiny highlight
+      preview.animate([{transform:'scale(0.98)'},{transform:'scale(1)'}],{duration:260,fill:'forwards'});
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // small CTA demo
+    document.getElementById('ctaDemo').addEventListener('click', ()=>{
+      document.getElementById('searchInput').focus();
+      document.getElementById('searchInput').value = '';
+    });
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // keyboard: Enter triggers search
+    document.getElementById('searchInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') document.getElementById('searchBtn').click() });
+
+    // expose for debug/test
+    window.openModal = openModal;
+    window.quickPreview = quickPreview;
+  </script>
+</body>
+</html>
